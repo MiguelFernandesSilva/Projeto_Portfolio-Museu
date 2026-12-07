@@ -1,0 +1,56 @@
+'use strict'
+
+// Background Interativo
+
+const viewport = document.querySelector('#viewport');
+const museum = document.querySelector('#museum');
+
+let targetX = 0;
+let targetY = 0;
+let ctX = 0;
+let ctY = 0;
+
+const speed = .05;
+
+viewport.addEventListener('mousemove', (event) => {
+    const cursorX = event.clientX / window.innerWidth;
+    const cursorY = event.clientY / window.innerHeight;
+
+    const maxX = museum.offsetWidth - window.innerWidth;
+    const maxY = museum.offsetHeight - window.innerHeight;
+
+    targetX = -cursorX * maxX;
+    targetY = -cursorY * maxY;
+})
+
+const animate = () => {
+    ctX += (targetX - ctX) * speed;
+    ctY += (targetY - ctY) * speed;
+
+    museum.style.transform = `translate(${ctX}px, ${ctY}px)`;
+
+    requestAnimationFrame(animate);
+}
+
+animate();
+
+/* Animação de entrada */
+const enterBtn = document.querySelector('#enterBtn');
+const pov = document.querySelector('#camera');
+
+enterBtn.addEventListener('click', (event) => {
+    const x = event.clientX;
+    const y = event.clientY;
+
+    pov.style.transformOrigin = `${x}px ${y}px`;
+    pov.classList.add('transitioning');
+    
+    enterBtn.disabled = true;
+    enterBtn.ariaDisabled = true;
+
+    viewport.classList.add('disabled');
+})
+
+pov.addEventListener('animationed', () => {
+    window.location.href = '../pages/hallway.html';
+})
