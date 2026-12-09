@@ -1,0 +1,111 @@
+body {
+    margin: 0;
+    overflow: hidden;
+}
+
+:root {
+    --dourado: #e8ad5e;
+    --borda: #dba45c;
+    --quadro: #70451f;
+    --marrom-escuro: #583719;
+}
+
+/* Barra de Progresso */
+.progress-container {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    position: fixed;
+    top: 38px;
+    right: 5%;
+    z-index: 1000;
+}
+
+.progress-bar {
+    width: 310px;
+    height: 64px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: relative;
+}
+
+.progress-line {
+    width: calc(100% - 64px);
+    height: 3px;
+    background: var(--color-border);
+    transform: translateY(-50%);
+    opacity: 1;
+    position: absolute;
+    display: block;
+    top: 50%;
+    left: 32px;
+    z-index: 1;
+}
+
+/* Passos */
+.progress-step {
+    width: 25px;
+    height: 25px;
+    color: transparent;
+    background: var(--marrom-escuro);
+    padding: 0;
+    border: 2px solid #dba45c;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    transition: .4s ease;
+    z-index: 2;
+}
+.progress-step.active {
+    width: 64px;
+    height: 64px;
+    aspect-ratio: 1 / 1;
+    color: #ffcf87;
+    font-size: 25px;
+    border: 3px solid #ffc36e;
+    background: #74451f;
+}
+
+/* Corredor */
+#corridor-track {
+    width: 300vw;
+    height: 100vh;
+    display: flex;
+    position: relative;
+    transition: transform .2s ease-in-out;
+}
+
+.exhibition {
+    width: 100vw;
+    height: 100vh;
+    background-image: url("../assets/backgrounds/hallway.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    position: relative;
+    flex-shrink: 0;
+}
+
+/* Quadros dos Projetos */
+.project-frame {
+    width: 220px;
+    height: 280px;
+    border: 8px solid var(--quadro);
+    background: #e8d5b5;
+    box-shadow: 0 5px 20px #0008;
+    position: absolute;
+    top: 35%;
+}
+.project-frame:nth-child(1) {
+    left: 12%;
+}
+.project-frame:nth-child(2) {
+    left: 40%;
+}
+.project-frame:nth-child(3) {
+    left: 68%;
+}

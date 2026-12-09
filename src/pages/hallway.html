@@ -1,25 +1,59 @@
+
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Hallway</title>
+    <title>Portifolium | Projetos</title>
     <link rel="stylesheet" href="/src/css/style.css">
+    <link rel="stylesheet" href="/src/css/hallway.css">
 </head>
-<body style="background-image: url('../assets/hallwayimg.jpeg')">
-      <nav class="navbar">
-        <a href="/index.html"><img src="/src/assets/portfolium.png" style="width: 150px; height: 120px; margin-top: 10px;"></a>
-        <a href="/src/pages/sobrenos.html" class="link">Sobre nós</a>
-        <a href="/src/pages/contato.html" class="link">Contato</a>
-    </nav>
-
-    <div id="viewport">
-        <div id="camera">
-            hiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiii
+<body id="corridor">
+    <main>
+        <!-- Barra de Navegação -->
+        <div class="progress-container">
+            <div class="progress-bar">
+                <div class="progress-line">
+                    <div class="progress-line-fill"></div>
+                </div>
+                <button class="progress-step active" data-step="0" aria-label="Início">
+                    <i class="fa-solid fa-house"></i>
+                </button>
+                <button class="progress-step" data-step="1" aria-label="Exposição 1">
+                    <i class="fa-solid fa-cart-shopping"></i>
+                </button>
+                <button class="progress-step" data-step="2" aria-label="Exposição 2">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                </button>
+                <button class="progress-step" data-step="3" aria-label="Exposição 3">
+                    <i class="fa-solid fa-clock"></i>
+                </button>
+            </div>
         </div>
-    </div>
-    
-    <script src='./src/javascript/script.js' defer></script>
-</body>
 
+        <!-- Corredor -->
+        <div id="corridor-track">
+            <section class="exhibition" id="exhibition-1">
+                <div class="project-frame"></div>
+                <div class="project-frame"></div>
+                <div class="project-frame"></div>
+            </section>
+            <section class="exhibition" id="exhibition-2">
+                <div class="project-frame"></div>
+                <div class="project-frame"></div>
+                <div class="project-frame"></div>
+            </section>
+            <section class="exhibition" id="exhibition-3">
+                <div class="project-frame"></div>
+                <div class="project-frame"></div>
+                <div class="project-frame"></div>
+            </section>
+        </div>
+    </main>
+
+    <!-- JavaScript -->
+    <script src="https://kit.fontawesome.com/43e593e5ea.js" crossorigin="anonymous"></script>
+    <script src="../javascript/progress.js" defer></script>
+    <script src="../javascript/script.js" defer></script>
+</body>
 </html>

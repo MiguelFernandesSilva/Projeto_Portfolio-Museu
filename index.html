@@ -5,16 +5,39 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Site de Portifólio interativo com temática de museu">
     <meta name="keywords" content="Museu, Portifólio, Interativo, Projeto">
-    <title> Museu | Homepage </title>
+    <title> Portifolium | Homepage </title>
+
+    <!-- Css -->
     <link rel="stylesheet" href="./src/css/style.css">
+    <link rel="stylesheet" href="./src/css/home.css">
 </head>
 <body>
-
-    <nav class="navbar">
-        <a href="index.html"><img src="src/assets/portfolium.png" style="width: 150px; height: 120px; margin-top: 10px;"></a>
-        <a href="src/pages/sobrenos.html" class="link">Sobre nós</a>
-        <a href="src/pages/contato.html" class="link">Contato</a>
-    </nav>
+<header class="header">
+    <div id="logo">
+        <img src="/src/assets/branding/portfolium.png" alt="Logo Portifólium" class="logo" id="logoPortifolium">
+    </div>
+    <div id="navContainer">
+        <nav class="nav">
+            <ul>
+                <li>
+                    <a href="#"> Início </a>
+                </li>
+                <li>
+                    <a href="./src/pages/sobrenos.html"> Sobre Nós </a>
+                </li>
+                <li>
+                    <a href=""> Projetos </a>
+                </li>
+                <li>
+                    <a href=""> Outros </a>
+                </li>
+            </ul>
+        </nav>
+    </div>
+    <div>
+        <button id="contact" class="contact"> Contatos </button>
+    </div>
+</header>
 
     <div id="viewport">
         <div id="camera">
@@ -27,5 +50,6 @@
     </div>
 
     <script src='./src/javascript/script.js' defer></script>
+    <script src="./src/javascript/home.js" defer></script>
 </body>
 </html>
