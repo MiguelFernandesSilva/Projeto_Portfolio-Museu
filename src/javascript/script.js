@@ -44,13 +44,14 @@ enterBtn.addEventListener('click', (event) => {
 
     pov.style.transformOrigin = `${x}px ${y}px`;
     pov.classList.add('transitioning');
+
+    viewport.classList.add('escurecer');
     
     enterBtn.disabled = true;
-    enterBtn.ariaDisabled = true;
-
     viewport.classList.add('disabled');
+
 })
 
-pov.addEventListener('animationed', () => {
-    window.location.href = '../pages/hallway.html';
+pov.addEventListener('animationend', () => {
+    window.location.href = 'src/pages/hallway.html';
 })

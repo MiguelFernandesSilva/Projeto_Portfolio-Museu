@@ -18,6 +18,12 @@ body{
     overflow: hidden;
     position: relative;
 }
+
+#viewport.escurecer{
+    filter: blur(6px) brightness(0.45);
+    transition: filter 3.5s ease;
+}
+
 #viewport.disabled{
     pointer-events: none;
 }
