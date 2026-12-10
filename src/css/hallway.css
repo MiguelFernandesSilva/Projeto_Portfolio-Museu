@@ -70,42 +70,99 @@ body {
     background: #74451f;
 }
 
-/* Corredor */
-#corridor-track {
-    width: 300vw;
-    height: 100vh;
-    display: flex;
+/* Imagem do corredor */
+.exhibition {
+    width: 1642px;
+    height: 941px;
+    flex: 0 0 1642px;
     position: relative;
-    transition: transform .2s ease-in-out;
+}
+.hallway-image {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
 }
 
-.exhibition {
+/* Estrutura do Corredor */
+#hallViewport {
     width: 100vw;
     height: 100vh;
-    background-image: url("../assets/backgrounds/hallway.png");
-    background-size: cover;
-    background-position: center;
-    background-repeat: no-repeat;
     position: relative;
-    flex-shrink: 0;
+    overflow: hidden;
+}
+#hallScene {
+    width: 1642px;
+    height: 941px;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    overflow: visible;
+    transform: translate(-50%, -50%) scale(var(--scene-scale, 1));
+    transform-origin: center center;
+}
+#hallTrack {
+    width: 6568px;
+    height: 941px;
+    display: flex;
+    position: relative;
+    transition: transform 1.2s ease-in-out;
+}
+#hallTrack > .exhibition {
+    position: relative;
+    flex: 0 0 1642px;
+    width: 1642px;
+    height: 941px;
 }
 
-/* Quadros dos Projetos */
-.project-frame {
-    width: 220px;
-    height: 280px;
-    border: 8px solid var(--quadro);
-    background: #e8d5b5;
-    box-shadow: 0 5px 20px #0008;
+/* Hitbox dos quadros */
+.project-hotspots {
     position: absolute;
-    top: 35%;
+    inset: 0;
+    width: 100%;
+    height: 100%;
 }
-.project-frame:nth-child(1) {
-    left: 12%;
+
+.project-hotspot {
+    position: absolute;
+    display: block;
+    overflow: hidden;
+    background: transparent;
+    cursor: pointer;
 }
-.project-frame:nth-child(2) {
-    left: 40%;
+.project-hotspot:hover {
+    background: rgba(255, 195, 110, 0.2);
 }
-.project-frame:nth-child(3) {
-    left: 68%;
+
+.project-hotspot iframe {
+    width: 1366px;
+    height: 768px;
+    border: none;
+    pointer-events: none;
+    position: absolute;
+    top: 0;
+    left: 0;
+    transform: scale(0.25);
+    transform-origin: top left;
+}
+
+/* Quadros */
+.hotspot-1 {
+    width: 15%;
+    height: 26.5%;
+    top: 31.5%;
+    left: 11.45%;
+}
+.hotspot-2 {
+    width: 19.2%;
+    height: 26.5%;
+    top: 31.5%;
+    left: 40.7%;
+}
+.hotspot-3 {
+    width: 15%;
+    height: 26.5%;
+    top: 31.5%;
+    left: 74%;
 }

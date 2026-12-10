@@ -1,11 +1,26 @@
+
 'use strict'
 
 const progressSteps = document.querySelectorAll('.progress-step');
-const corridorTrack = document.querySelector('#corridor-track');
+const hallTrack = document.querySelector('#hallTrack');
+const hallScene = document.querySelector('#hallScene');
 
-let currentStep = 0;
+// Escala
+function resizeScene() {
+    const scale = Math.min(
+        window.innerWidth / 1642,
+        window.innerHeight / 941
+    );
+
+    hallScene.style.setProperty('--scene-scale', scale);
+}
+
+window.addEventListener('resize', resizeScene);
+resizeScene();
 
 // Navegação
+let currentStep = 0;
+
 function updateProgress(step) {
     currentStep = Math.max(0, Math.min(step, progressSteps.length - 1));
 
@@ -13,8 +28,7 @@ function updateProgress(step) {
         item.classList.toggle('active', index === currentStep);
     });
 
-    const position = Math.max(0, currentStep - 1);
-    corridorTrack.style.transform = `translateX(-${position * 100}vw)`;
+    hallTrack.style.transform = `translateX(-${currentStep * 1642}px)`;
 }
 
 // Eventos

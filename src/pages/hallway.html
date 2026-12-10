@@ -5,51 +5,82 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Portifolium | Projetos</title>
-    <link rel="stylesheet" href="/src/css/style.css">
-    <link rel="stylesheet" href="/src/css/hallway.css">
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/hallway.css">
 </head>
 <body id="corridor">
-    <main>
-        <!-- Barra de Navegação -->
-        <div class="progress-container">
-            <div class="progress-bar">
-                <div class="progress-line">
-                    <div class="progress-line-fill"></div>
-                </div>
-                <button class="progress-step active" data-step="0" aria-label="Início">
-                    <i class="fa-solid fa-house"></i>
-                </button>
-                <button class="progress-step" data-step="1" aria-label="Exposição 1">
-                    <i class="fa-solid fa-cart-shopping"></i>
-                </button>
-                <button class="progress-step" data-step="2" aria-label="Exposição 2">
-                    <i class="fa-solid fa-magnifying-glass"></i>
-                </button>
-                <button class="progress-step" data-step="3" aria-label="Exposição 3">
-                    <i class="fa-solid fa-clock"></i>
-                </button>
+<main>
+    <!-- Barra de Navegação -->
+    <div class="progress-container">
+        <div class="progress-bar">
+            <div class="progress-line">
+                <div class="progress-line-fill"></div>
             </div>
+            <button class="progress-step active" data-step="0" aria-label="Início">
+                <i class="fa-solid fa-building-columns"></i>
+            </button>
+            <button class="progress-step" data-step="1" aria-label="Exposição 1">
+                <i class="fa-solid fa-cart-shopping"></i>
+            </button>
+            <button class="progress-step" data-step="2" aria-label="Exposição 2">
+                <i class="fa-solid fa-magnifying-glass"></i>
+            </button>
+            <button class="progress-step" data-step="3" aria-label="Exposição 3">
+                <i class="fa-solid fa-clock"></i>
+            </button>
         </div>
+    </div>
 
-        <!-- Corredor -->
-        <div id="corridor-track">
-            <section class="exhibition" id="exhibition-1">
-                <div class="project-frame"></div>
-                <div class="project-frame"></div>
-                <div class="project-frame"></div>
-            </section>
-            <section class="exhibition" id="exhibition-2">
-                <div class="project-frame"></div>
-                <div class="project-frame"></div>
-                <div class="project-frame"></div>
-            </section>
-            <section class="exhibition" id="exhibition-3">
-                <div class="project-frame"></div>
-                <div class="project-frame"></div>
-                <div class="project-frame"></div>
-            </section>
+    <!-- Corredor -->
+    <div id="hallViewport">
+        <div id="hallScene">
+            <div id="hallTrack">
+                <section class="exhibition introduction"></section>
+        
+                <!-- Exposição ecommerce -->
+                <section class="exhibition">
+                    <img class="hallway-image" src="../assets/backgrounds/hallway.png" alt="Corredor do museu">
+                    <div class="project-hotspots">
+                        <a class="project-hotspot hotspot-1" href="https://miguelfernandessilva.github.io/Projeto-Sweet-Crafter/" 
+                        aria-label="Projeto 1" rel="noopener noreferrer" target="_blank">
+                        </a>
+                        <a class="project-hotspot hotspot-2" href="#" aria-label="Projeto 2" rel="noopener noreferrer">
+                        </a>
+                        <a class="project-hotspot hotspot-3" href="#" aria-label="Projeto 3" rel="noopener noreferrer">
+                        </a>
+                    </div>
+                </section>
+        
+                <!-- Exposição poligrafo -->
+                <section class="exhibition">
+                    <img class="hallway-image" src="../assets/backgrounds/hallway.png" alt="Corredor do museu">
+                    <div class="project-hotspots">
+                        <a class="project-hotspot hotspot-1" href="#" aria-label="Projeto 4" rel="noopener noreferrer">
+                        </a>
+                        <a class="project-hotspot hotspot-2" href="#" aria-label="Projeto 5" rel="noopener noreferrer">
+                        </a>
+                        <a class="project-hotspot hotspot-3" href="https://miguelfernandessilva.github.io/Teste_Poligrafo/" 
+                        aria-label="Projeto 6" rel="noopener noreferrer" target="_blank">
+                        </a>
+                    </div>
+                </section>
+        
+                <!-- Exposição cronometro -->
+                <section class="exhibition">
+                    <img class="hallway-image" src="../assets/backgrounds/hallway.png" alt="Corredor do museu">
+                    <div class="project-hotspots">
+                        <a class="project-hotspot hotspot-1" href="#" aria-label="Projeto 7" rel="noopener noreferrer">
+                        </a>
+                        <a class="project-hotspot hotspot-2" href="#" aria-label="Projeto 8" rel="noopener noreferrer">
+                        </a>
+                        <a class="project-hotspot hotspot-3" href="#" aria-label="Projeto 9" rel="noopener noreferrer">
+                        </a>
+                    </div>
+                </section>
+            </div>  
         </div>
-    </main>
+    </div>
+</main>
 
     <!-- JavaScript -->
     <script src="https://kit.fontawesome.com/43e593e5ea.js" crossorigin="anonymous"></script>
