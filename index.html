@@ -8,30 +8,19 @@
     <title> Portifolium | Homepage </title>
 
     <!-- Css -->
-    <link rel="stylesheet" href="./src/css/style.css">
-    <link rel="stylesheet" href="./src/css/home.css">
+    <link rel="stylesheet" href="src/css/style.css">
+    <link rel="stylesheet" href="src/css/home.css">
 </head>
 <body>
 <header class="header">
     <div id="logo">
-        <img src="/src/assets/branding/portfolium.png" alt="Logo Portifólium" class="logo" id="logoPortifolium">
+        <img src="src/assets/branding/portfolium.png" alt="Logo Portifólium" class="logo" id="logoPortifolium">
     </div>
-    <div></div>
-    <div id="navContainer">
-        <nav class="nav">
-            <ul>
-                <li>
-                    <a href="#"> Início </a>
-                </li>
-                <li>
-                    <a href="./src/pages/sobrenos.html"> Sobre Nós </a>
-                </li>
-                <li>
-                    <a href="./src/pages/contato.html"> Contatos </a>
-                </li>
-            </ul>
-        </nav>
-    </div>
+    <nav class="main-navigation">
+        <a href="index.html" class="selected">Início</a>
+        <a href="src/pages/sobrenos.html">Sobre Nós</a>
+        <a href="src/pages/contato.html">Contato</a>
+    </nav>
 </header>
 
     <div id="viewport">
@@ -44,7 +33,7 @@
         </div>
     </div>
 
-    <script src='./src/javascript/script.js' defer></script>
-    <script src="./src/javascript/home.js" defer></script>
+    <script src='src/javascript/script.js' defer></script>
+    <script src="src/javascript/home.js" defer></script>
 </body>
 </html>
