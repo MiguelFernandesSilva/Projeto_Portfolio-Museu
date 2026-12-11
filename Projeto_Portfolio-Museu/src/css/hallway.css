@@ -1,0 +1,328 @@
+body {
+    margin: 0;
+    overflow: hidden;
+    background: #70451F;
+}
+
+:root {
+    --dourado: #e8ad5e;
+    --borda: #dba45c;
+    --quadro: #70451f;
+    --marrom-escuro: #583719;
+}
+
+/* Barra de Progresso */
+.progress-container {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    position: fixed;
+    top: 38px;
+    right: 5%;
+    z-index: 1000;
+}
+.progress-bar {
+    width: 310px;
+    height: 64px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: relative;
+}
+.progress-line {
+    width: calc(100% - 64px);
+    height: 3px;
+    background: var(--color-border);
+    position: absolute;
+    top: 50%;
+    left: 32px;
+    transform: translateY(-50%);
+    z-index: 1;
+}
+.progress-step {
+    width: 25px;
+    height: 25px;
+    color: transparent;
+    background: var(--marrom-escuro);
+    padding: 0;
+    border: 2px solid var(--borda);
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    transition: .4s ease;
+    z-index: 2;
+}
+.progress-step.active {
+    width: 64px;
+    height: 64px;
+    aspect-ratio: 1 / 1;
+    color: #ffcf87;
+    font-size: 25px;
+    border: 3px solid #ffc36e;
+    background: #74451f;
+}
+
+/* Botão de voltar */
+.back-button {
+    color: #f5e6cf;
+    font-family: Georgia, serif;
+    font-size: 16px;
+    background-color: #583719;
+    border: 1px solid #dba45c;
+    border-radius: 4px;
+    padding: 12px 26px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    position: fixed;
+    top: 38px;
+    left: 8%;
+    z-index: 1000;
+}
+.back-button a{
+    color: #fff4e4;
+    font-size: 1.2em;
+    text-decoration: none;
+}
+
+.back-button:hover {
+    background-color: #70451f;
+    border-color: #e8ad5e;
+    transform: translateY(-2px);
+}
+
+/* Estrutura do Corredor */
+#hallViewport {
+    width: 100vw;
+    height: 100vh;
+    position: relative;
+    overflow: clip;
+}
+
+#hallScene {
+    width: 1642px;
+    height: 941px;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    overflow: visible;
+    transform: scale(var(--scene-scale, 1)) translate(-50%, -50%);
+    transform-origin: top left;
+}
+
+#hallTrack {
+    width: 4926px;
+    height: 950px;
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 0;
+    transition: transform 1.2s ease-in-out;
+    position: relative;
+    left: 0;
+}
+#hallTrack > .exhibition {
+    width: 1642px;
+    min-width: 1642px;
+    height: 941px;
+    flex: 0 0 1642px;
+    margin: 0;
+    padding: 0;
+    position: relative;
+    overflow: hidden;
+}
+#hallTrack > .exhibition img {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+/* Imagem da Recepção */
+.hallway-image {
+    width: 100%;
+    height: 100%;
+    display: block;
+    position: absolute;
+    inset: 0;
+    object-fit: contain;
+    object-position: center;
+    z-index: 0;
+}
+
+/* Hitboxes dos Quadros */
+.project-hotspots {
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+}
+.project-hotspot {
+    background: transparent;
+    cursor: pointer;
+    display: block;
+    position: absolute;
+    overflow: hidden;
+}
+.project-hotspot:hover {
+    background: rgba(255, 195, 110, 0.2);
+}
+
+/* Quadros */
+.project-hotspot {
+    padding: 0;
+    border: 0;
+    appearance: none;
+}
+
+.hotspot-1 {
+    width: 15%;
+    height: 26.5%;
+    top: 31.5%;
+    left: 11.45%;
+}
+.hotspot-2 {
+    width: 19.2%;
+    height: 26.5%;
+    top: 31.5%;
+    left: 40.7%;
+}
+.hotspot-3 {
+    width: 15%;
+    height: 26.5%;
+    top: 31.5%;
+    left: 74%;
+}
+
+/* Iframe */
+.project-hotspot iframe {
+    width: 400%;
+    height: 400%;
+    border: none;
+    pointer-events: none;
+    position: absolute;
+    top: 0;
+    left: 0;
+    transform: scale(0.25);
+    transform-origin: top left;
+}
+
+/* Fundo do pop up */
+.project-modal {
+    padding: 24px;
+    opacity: 0;
+    visibility: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+    transition: opacity 0.25s ease, visibility 0.25s ease;
+    position: fixed;
+    inset: 0;
+    z-index: 5000;
+}
+.project-modal.is-open {
+    visibility: visible;
+    opacity: 1;
+    pointer-events: auto;
+}
+.project-modal-backdrop {
+    background: #120b06c7;
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    position: absolute;
+    inset: 0;
+}
+
+/* Janela */
+.project-modal-dialog {
+    width: min(620px, 100%);
+    max-height: 85vh;
+    color: #f5e6cf;
+    font-family: Georgia, serif;
+    background: linear-gradient(145deg, #70451f, #442a17);
+    border: 2px solid #dba45c;
+    border-radius: 8px;
+    box-shadow: 0 18px 60px rgba(0, 0, 0, .4);
+    padding: 38px;
+    transition: transform .25s ease;
+    position: relative;
+    z-index: 1;
+    overflow-y: auto;
+    transform: translateY(12px) scale(.98);
+}
+.project-modal.is-open .project-modal-dialog {
+    transform: translateY(0) scale(1);
+}
+
+/* Botão fechar */
+.project-modal-close {
+    width: 38px;
+    height: 38px;
+    color: #f5e6cf;
+    font-size: 27px;
+    background: transparent;
+    border: 1px solid #dba45c;
+    border-radius: 5px;
+    cursor: pointer;
+    position: absolute;
+    top: 10px;
+    right: 14px;
+}
+.project-modal-close:hover {
+    background: #583719;
+}
+
+/* Informações */
+.project-modal-eyebrow {
+    color: #e8ad5e;
+    font-size: 13px;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+}
+.project-modal-dialog h2 {
+    color: #ffcf87;
+    font-size: 32px;
+    margin: 10px 40px 18px 0;
+}
+.project-modal-objective {
+    font-size: 16px;
+    line-height: 1.65;
+    margin-bottom: 24px;
+}
+.project-modal-details {
+    padding-top: 18px;
+    border-top: 1px solid rgba(219,164,92,.55);
+}
+.project-modal-details span {
+    color: #e8ad5e;
+    font-size: 13px;
+    text-transform: uppercase;
+}
+.project-modal-details p {
+    color: #fff4e4;
+}
+
+/* Botão de abrir projeto */
+.project-modal-visit {
+    color: #3d2614;
+    font-weight: bold;
+    text-decoration: none;
+    background: #e8ad5e;
+    border: 1px solid #ffcf87;
+    border-radius: 4px;
+    padding: 12px 22px;
+    transition: .2s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+
+}
+.project-modal-visit:hover {
+    background: #ffcf87;
+    transform: translateY(-2px);
+}
+.project-modal-open {
+    overflow: hidden;
+}
