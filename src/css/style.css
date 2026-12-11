@@ -15,7 +15,7 @@ body{
     min-height: 100vh;
     overflow-x: hidden;
     overflow-y: auto;
-    background: url("../assets/palacio.png");
+    background: url("../assets/backgrounds/palacio.png");
     background-size: cover;
     background-position: center;
     background-attachment: fixed;
@@ -159,7 +159,7 @@ overflow-y: auto;
 color: var(--cream-light);
 
 background:
-    url("/src/assets/hallway.png");
+    url("../assets/backgrounds/hallway.png");
 
 background-size: cover;
 background-position: center;
