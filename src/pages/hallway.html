@@ -16,71 +16,114 @@
             <div class="progress-line">
                 <div class="progress-line-fill"></div>
             </div>
-            <button class="progress-step active" data-step="0" aria-label="Início">
-                <i class="fa-solid fa-building-columns"></i>
-            </button>
-            <button class="progress-step" data-step="1" aria-label="Exposição 1">
+            <button class="progress-step" data-step="0" aria-label="Exposição 1">
                 <i class="fa-solid fa-cart-shopping"></i>
             </button>
-            <button class="progress-step" data-step="2" aria-label="Exposição 2">
+            <button class="progress-step" data-step="1" aria-label="Exposição 2">
                 <i class="fa-solid fa-magnifying-glass"></i>
             </button>
-            <button class="progress-step" data-step="3" aria-label="Exposição 3">
+            <button class="progress-step" data-step="2" aria-label="Exposição 3">
                 <i class="fa-solid fa-clock"></i>
             </button>
         </div>
     </div>
 
     <!-- Corredor -->
+    <button class="back-button">
+        <a href="../../index.html" target="_self"> Voltar </a>
+    </button>
+
     <div id="hallViewport">
         <div id="hallScene">
             <div id="hallTrack">
-                <section class="exhibition introduction"></section>
-        
-                <!-- Exposição ecommerce -->
+                <!-- Exposição Ecommerce -->
+                <section class="exhibition">
+                <img class="hallway-image" src="../assets/backgrounds/hallway.png" alt="Corredor do museu">
+                    <div class="project-hotspots">
+                        <button class="project-hotspot hotspot-1" data-project="0" type="button">
+                            <iframe src="https://miguelfernandessilva.github.io/Projeto-Sweet-Crafter/" 
+                            title="SweetCrafter" loading="lazy"></iframe>
+                        </button>
+
+                        <button class="project-hotspot hotspot-2" data-project="1" type="button">
+                            <iframe src="https://rzin009.github.io/Booklyn/" title="Booklyn" loading="lazy"></iframe>
+                        </button>
+
+                        <button class="project-hotspot hotspot-3" data-project="2" type="button">
+                            <iframe src="https://pedroponteslacerda.github.io/Bimestral/bimestral/index.html" 
+                            title="E-commerce de Vinis" loading="lazy"></iframe>
+                        </button>
+                    </div>
+                </section>
+
+                <!-- Exposição Polígrafo -->
                 <section class="exhibition">
                     <img class="hallway-image" src="../assets/backgrounds/hallway.png" alt="Corredor do museu">
                     <div class="project-hotspots">
-                        <a class="project-hotspot hotspot-1" href="https://miguelfernandessilva.github.io/Projeto-Sweet-Crafter/" 
-                        aria-label="Projeto 1" rel="noopener noreferrer" target="_blank">
-                        </a>
-                        <a class="project-hotspot hotspot-2" href="#" aria-label="Projeto 2" rel="noopener noreferrer">
-                        </a>
-                        <a class="project-hotspot hotspot-3" href="#" aria-label="Projeto 3" rel="noopener noreferrer">
-                        </a>
+                        <button class="project-hotspot hotspot-1" data-project="3" type="button">
+                            <iframe src="https://rzin009.github.io/mentalista/" title="O Mentalista" loading="lazy"></iframe>
+                        </button>
+
+                        <button class="project-hotspot hotspot-2" data-project="4" type="button">
+                            <iframe src="https://sombritozz.github.io/poligrafo/" title="Polígrafo" loading="lazy"></iframe>
+                        </button>
+
+                        <button class="project-hotspot hotspot-3" data-project="5" type="button">
+                            <iframe src="https://miguelfernandessilva.github.io/Teste_Poligrafo/" 
+                            title="O Mentalista - Miguel" loading="lazy"></iframe>
+                        </button>
                     </div>
                 </section>
-        
-                <!-- Exposição poligrafo -->
+
+                <!-- Exposição Cronômetro -->
                 <section class="exhibition">
                     <img class="hallway-image" src="../assets/backgrounds/hallway.png" alt="Corredor do museu">
                     <div class="project-hotspots">
-                        <a class="project-hotspot hotspot-1" href="#" aria-label="Projeto 4" rel="noopener noreferrer">
-                        </a>
-                        <a class="project-hotspot hotspot-2" href="#" aria-label="Projeto 5" rel="noopener noreferrer">
-                        </a>
-                        <a class="project-hotspot hotspot-3" href="https://miguelfernandessilva.github.io/Teste_Poligrafo/" 
-                        aria-label="Projeto 6" rel="noopener noreferrer" target="_blank">
-                        </a>
+                        <button class="project-hotspot hotspot-1" data-project="6" type="button">
+                            <iframe 
+                            src="https://pedroponteslacerdadeoliveira.github.io/pedropontess/projeto-evento/src/src/index.html" 
+                            title="Geek Events" loading="lazy"></iframe>
+                        </button>
+
+                        <button class="project-hotspot hotspot-2" data-project="7" type="button">
+                            <iframe 
+                            src="https://miguelfernandessilva.github.io/Projeto-Escolar-Contador-de-Evento/" 
+                            title="Batalha da Aldeia" loading="lazy"></iframe>
+                        </button>
+
+                        <button class="project-hotspot hotspot-3" data-project="8" type="button">
+                            <iframe src="https://sombritozz.github.io/tracontador/" 
+                            title="Contador de Álbum" loading="lazy"></iframe>
+                        </button>
                     </div>
                 </section>
-        
-                <!-- Exposição cronometro -->
-                <section class="exhibition">
-                    <img class="hallway-image" src="../assets/backgrounds/hallway.png" alt="Corredor do museu">
-                    <div class="project-hotspots">
-                        <a class="project-hotspot hotspot-1" href="#" aria-label="Projeto 7" rel="noopener noreferrer">
-                        </a>
-                        <a class="project-hotspot hotspot-2" href="#" aria-label="Projeto 8" rel="noopener noreferrer">
-                        </a>
-                        <a class="project-hotspot hotspot-3" href="#" aria-label="Projeto 9" rel="noopener noreferrer">
-                        </a>
-                    </div>
-                </section>
-            </div>  
+            </div>
         </div>
     </div>
 </main>
+
+<!-- Pop up -->
+<div class="project-modal" id="projectModal" aria-hidden="true">
+    <div class="project-modal-backdrop" data-close-modal></div>
+    <section class="project-modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <button class="project-modal-close" type="button" aria-label="Fechar" data-close-modal>
+            &times;
+        </button>
+
+        <p class="project-modal-eyebrow" id="modalCategory"> </p>
+        <h2 id="modalTitle"> </h2>
+        <p class="project-modal-objective" id="modalObjective"> </p>
+            
+        <div class="project-modal-details">
+            <span> Desenvolvedor </span>
+            <p id="modalDeveloper"> </p>
+        </div>
+
+        <a id="modalVisit" class="project-modal-visit" href="#" target="_blank" rel="noopener noreferrer">
+            Visitar projeto
+        </a>
+    </section>
+</div>
 
     <!-- JavaScript -->
     <script src="https://kit.fontawesome.com/43e593e5ea.js" crossorigin="anonymous"></script>
