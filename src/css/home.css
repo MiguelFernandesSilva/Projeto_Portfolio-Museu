@@ -1,3 +1,8 @@
+:root {
+    --border: rgba(255, 255, 255, 0.3);
+    --white1: #f2eee5;
+}
+
 /* Background interativo */
 #viewport{
     width: 100vw;
@@ -152,5 +157,140 @@
     }
     100%{
         transform: scale(1.5);
+    }
+}
+
+/* Botão */
+.infoBtn{
+    padding: 13px 23px;
+    color: #000;
+    font-size: 13px;
+    font-weight: 600;
+    background: #fff;
+    border: 1px solid #fff;
+    border-radius: 50px;
+    cursor: pointer;
+    box-shadow: 3px 5px 10px rgba(0, 0, 0, 0.3);
+    transition: .3s ease;
+}
+.infoBtn:hover{
+    background: #f2eee5;
+    transform: translateY(-2px);
+}
+
+/* Pop-up */
+.infoModal{
+    width: min(760px, calc(100vw - 32px));
+    max-height: calc(100vh - 32px);
+    text-align: center;
+    margin: auto !important;
+    padding: 0;
+    overflow: auto;
+    color: var(--white1);
+    background: rgba(20, 18, 15, .6);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    box-shadow: 0 20px 60px rgba(0, 0, 0, .5);
+}
+.infoModal[open]{
+    animation: modalIn .35s ease;
+}
+.infoModal::backdrop{
+    background: rgba(0, 0, 0, .5);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+}
+@keyframes modalIn{
+    from{
+        opacity: 0;
+        transform: translateY(14px) scale(.98);
+    }
+    to{
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.modalContent{
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr; 
+    gap: 28px;
+    padding: 32px;
+}
+.closeInfo{
+    position: absolute;
+    top: 12px;
+    right: 14px;
+    width: 34px;
+    height: 34px;
+    color: var(--white1);
+    font-size: 22px;
+    line-height: 1;
+    background: transparent;
+    border: 1px solid var(--border);
+    border-radius: 50%;
+    cursor: pointer;
+    transition: .3s ease;
+}
+.closeInfo:hover{
+    color: #fff;
+    background: rgba(255, 255, 255, .2);
+}
+
+.placardLabel{
+    display: block;
+    margin-bottom: 8px;
+    font-size: 11px;
+    letter-spacing: .2em;
+    text-transform: uppercase;
+    opacity: .75;
+}
+.placardTitle{
+    margin-bottom: 16px;
+    padding-bottom: 14px;
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 1.8em;
+    font-weight: 600;
+    line-height: 1.15;
+    border-bottom: 1px solid var(--border);
+}
+.placardData{
+    display: grid;
+    gap: 10px;
+    margin-bottom: 16px;
+}
+.placardData dt{
+    font-size: 11px;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    opacity: .7;
+}
+.placardData dd{
+    margin: 2px 0 0;
+    font-size: 14px;
+    font-weight: 500;
+}
+.placardText{
+    font-size: 13px;
+    line-height: 1.6;
+    opacity: .9;
+}
+
+/* Telas menores */
+@media (max-width: 700px){
+    .infoBtn{
+        padding: 10px 14px;
+        font-size: 12px;
+    }
+    .modalContent{
+        grid-template-columns: 1fr;
+        padding: 24px 20px;
+    }
+    .frame{
+        width: 180px;
+        justify-self: center;
     }
 }

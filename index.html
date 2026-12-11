@@ -8,19 +8,34 @@
     <title> Portifolium | Homepage </title>
 
     <!-- Css -->
-    <link rel="stylesheet" href="src/css/style.css">
-    <link rel="stylesheet" href="src/css/home.css">
+    <link rel="stylesheet" href="./src/css/style.css">
+    <link rel="stylesheet" href="./src/css/home.css">
 </head>
 <body>
 <header class="header">
     <div id="logo">
-        <img src="src/assets/branding/portfolium.png" alt="Logo Portifólium" class="logo" id="logoPortifolium">
+        <img src="/src/assets/branding/portfolium.png" alt="Logo Portifólium" class="logo" id="logoPortifolium">
     </div>
-    <nav class="main-navigation">
-        <a href="index.html" class="selected">Início</a>
-        <a href="src/pages/sobrenos.html">Sobre Nós</a>
-        <a href="src/pages/contato.html">Contato</a>
-    </nav>
+    <div id="infoContainer">
+        <button id="infoBtn" class="infoBtn" type="button" aria-haspopup="dialog" aria-controls="infoModal">
+            Informações do Grupo
+        </button>
+    </div>
+    <div id="navContainer">
+        <nav class="nav">
+            <ul>
+                <li>
+                    <a href="#"> Início </a>
+                </li>
+                <li>
+                    <a href="./src/pages/sobrenos.html"> Sobre Nós </a>
+                </li>
+                <li>
+                    <a href="./src/pages/contato.html"> Contatos </a>
+                </li>
+            </ul>
+        </nav>
+    </div>
 </header>
 
     <div id="viewport">
@@ -33,7 +48,46 @@
         </div>
     </div>
 
-    <script src='src/javascript/script.js' defer></script>
-    <script src="src/javascript/home.js" defer></script>
+    <!-- Pop-up com as informações do grupo -->
+    <dialog id="infoModal" class="infoModal" aria-labelledby="infoTitle">
+        <div class="modalContent">
+            <button id="closeInfo" class="closeInfo" type="button" aria-label="Fechar">&times;</button>
+
+            <div class="modalText">
+                <span class="placardLabel"> Exposição em cartaz </span>
+                <h2 id="infoTitle" class="placardTitle"> Portifolium </h2>
+
+                <dl class="placardData">
+                    <div>
+                        <dt> Curso </dt>
+                        <dd> Informática Para Internet | 2º Ano </dd>
+                    </div>
+                    <div>
+                        <dt> ETEC </dt>
+                        <dd> Antônio Furlan - Barueri </dd>
+                    </div>
+                    <div>
+                        <dt> Professora orientadora </dt>
+                        <dd> Débora Batista Paulo | IW2 & DDM1 </dd>
+                    </div>
+                    <div>
+                        <dt> Componente técnico </dt>
+                        <dd> Interfaces Web 2 </dd>
+                    </div>
+                </dl>
+
+                <p class="placardText">
+                    A ideia do portifólio é apresentar os projetos como se fossem quadros em um museu. Toda a construção do projeto
+                    foi feita pensando nessa ideia. Ao clicar no botão de entrar, o usuário é redirecionado ao corredor de exposições,
+                    onde poderá ver Iframes de 9 projetos diferentes desenvolvidos pelos integrantes do grupo, sendo: 3 projetos de
+                    ecommerce, 3 projetos de poligrafo e 3 projetos do website de contador. Ao clicar em um deles, um Pop up com
+                    informações se abrirá, e a partir dele, será possível abrir o projeto em questão em uma nova guia.
+                </p>
+            </div>
+        </div>
+    </dialog>
+
+    <script src='./src/javascript/script.js' defer></script>
+    <script src="./src/javascript/home.js" defer></script>
 </body>
 </html>

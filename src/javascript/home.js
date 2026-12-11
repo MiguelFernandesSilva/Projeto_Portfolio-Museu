@@ -60,11 +60,22 @@ pov.addEventListener('animationend', () => {
 window.addEventListener('pageshow', () => {
     viewport.classList.remove('escurecer');
     viewport.classList.remove('disabled');
-    camera.classList.remove('transitioning');
+    pov.classList.remove('transitioning');
 
-    camera.style.transform = '';
-    camera.style.transformOrigin = '';
+    pov.style.transform = '';
+    pov.style.transformOrigin = '';
 
-    enterButton.disabled = false;
-    isTransitioning = false;
+    enterBtn.disabled = false;
+});
+
+/* Pop-up do grupo */
+const infoBtn = document.querySelector('#infoBtn');
+const infoModal = document.querySelector('#infoModal');
+const closeInfo = document.querySelector('#closeInfo');
+
+infoBtn.addEventListener('click', () => infoModal.showModal());
+closeInfo.addEventListener('click', () => infoModal.close());
+
+infoModal.addEventListener('click', (event) => {
+    if (event.target === infoModal) infoModal.close();
 });

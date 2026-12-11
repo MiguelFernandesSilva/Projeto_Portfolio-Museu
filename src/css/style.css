@@ -6,6 +6,19 @@
     font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
 }
 
+:root {
+--gold: #e8ad5e;
+--gold-light: #ffcf87;
+--gold-dark: #a96c32;
+
+--brown: #70451f;
+--brown-dark: #422511;
+--brown-deep: #2b170d;
+
+--cream: #ead7b8;
+--cream-light: #f5e8d0;
+}
+
 body{
     min-height: 100vh;
     overflow: hidden;
@@ -132,56 +145,29 @@ body{
     }
 }
 
-:root {
---gold: #e8ad5e;
---gold-light: #ffcf87;
---gold-dark: #a96c32;
-
---brown: #70451f;
---brown-dark: #422511;
---brown-deep: #2b170d;
-
---cream: #ead7b8;
---cream-light: #f5e8d0;
-}
-
-* {
-margin: 0;
-padding: 0;
-box-sizing: border-box;
-}
-
 #about-page {
-min-height: 100vh;
-overflow-x: hidden;
-overflow-y: auto;
-
-color: var(--cream-light);
-
-background:
-    url("../assets/backgrounds/hallway.png");
-
-background-size: cover;
-background-position: center;
-background-attachment: fixed;
-
-font-family: Georgia, 'Times New Roman', serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+    overflow-y: auto;
+    color: var(--cream-light);
+    background: url("../assets/backgrounds/hallway.png");
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    font-family: Georgia, 'Times New Roman', serif;
 }
 
 /*cabeça*/
 
 .about-header {
-width: 100%;
-height: 105px;
-
-padding: 15px 6%;
-
-display: flex;
-align-items: center;
-justify-content: center;
-
-position: relative;
-z-index: 10;
+    width: 100%;
+    height: 105px;
+    padding: 15px 6%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    z-index: 10;
 }
 
 .main-navigation {
